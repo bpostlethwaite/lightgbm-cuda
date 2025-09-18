@@ -1,5 +1,5 @@
-pkgbase = lightgbm-cuda
-	pkgdesc = Distributed gradient boosting framework based on decision tree algorithms.
+pkgbase = lightgbm-cuda-rtx5090
+	pkgdesc = Distributed gradient boosting framework optimized for RTX 5090 (CUDA sm_89).
 	pkgver = 4.6.0
 	pkgrel = 1
 	url = https://github.com/Microsoft/LightGBM
@@ -14,18 +14,21 @@ pkgbase = lightgbm-cuda
 	makedepends = git
 	makedepends = python-scikit-build-core
 	depends = cuda
-	depends = gcc13
+	depends = gcc14
 	depends = boost-libs
 	depends = openmpi
 	conflicts = lightgbm
+	conflicts = lightgbm-cuda
+	conflicts = python-lightgbm
+	conflicts = python-lightgbm-cuda
 	source = LightGBM-4.6.0::git+https://github.com/Microsoft/LightGBM.git#tag=v4.6.0
 	sha256sums = 1e2c2e8ebe9acb8b730e7ca56efddee3ee6bf11d2674efccf4bb27673e1529c0
 
-pkgname = lightgbm-cuda
+pkgname = lightgbm-cuda-rtx5090
 
-pkgname = python-lightgbm-cuda
+pkgname = python-lightgbm-cuda-rtx5090
 	arch = x86_64
-	depends = lightgbm-cuda
+	depends = lightgbm-cuda-rtx5090
 	depends = python-numpy
 	depends = python-scipy
 	optdepends = python-dask
